@@ -28,16 +28,16 @@ for (const name of instrumentSamples) assert(facets.instruments.includes(name), 
 for (const name of traditionSamples) assert(facets.traditions.includes(name), "facets traditions include " + name);
 assert(facets.notes.instruments.general && facets.notes.instruments["production/DAW"].includes("Ableton"), "instrument notes");
 assert(facets.labels.instruments["production/DAW"] && facets.labels.instruments.general && facets.labels.traditions["latin-caribbean"], "facet labels");
-assert(lessons.length === 40721, "lesson count");
-assert(new Set(lessons.map((item) => item.channel_id)).size === 726, "channel count");
+assert(lessons.length === 40933, "lesson count");
+assert(new Set(lessons.map((item) => item.channel_id)).size === 729, "channel count");
 assert(facets.styles.includes("rockabilly"), "rockabilly style");
 assert(facets.labels.topics.tapping === "Tapping / two-hand", "tapping label");
 assert(facets.disciplines.includes("Rockabilly (added scope)") && facets.disciplines.includes("Two-hand tapping (added scope)"), "added disciplines");
 assert(facets.instruments.includes("violin") && facets.instruments.includes("oud") && facets.instruments.includes("chapman-stick") && facets.instruments.includes("dj-turntables"), "new instruments");
 const loadedIndex = Catalog.buildIndex(lessons, facets);
-assert(loadedIndex.channels.length === 726, "channel index");
-assert(Catalog.groupLessons(lessons, "channel", "channel", { index: loadedIndex }).length === 726, "channel browse");
-assert(Catalog.pageCount(lessons.length) === 3394, "list pages stay at 12 lessons");
+assert(loadedIndex.channels.length === 729, "channel index");
+assert(Catalog.groupLessons(lessons, "channel", "channel", { index: loadedIndex }).length === 729, "channel browse");
+assert(Catalog.pageCount(lessons.length) === 3412, "list pages stay at 12 lessons");
 assert(lessons.filter((item) => Catalog.matches(item, { style: "rockabilly" }, loadedIndex)).length > 0, "rockabilly filter");
 assert(lessons.filter((item) => Catalog.matches(item, { topic: "tapping" }, loadedIndex)).length > 0, "tapping filter");
 assert(lessons.filter((item) => Catalog.matches(item, { discipline: "Two-hand tapping (added scope)" }, loadedIndex)).length > 0, "tapping discipline");
@@ -643,7 +643,7 @@ assert(versionFile.version === "1" && catalogFile.version === "1", "schema versi
 assert(versionFile.generated_at === catalogFile.generated_at && /^\d{4}-\d{2}-\d{2}T/.test(versionFile.generated_at), "generated_at");
 const unpackedCatalog = Catalog.unpackCatalog(catalogFile);
 assert(unpackedCatalog.lessons.length === lessons.length, "catalog.json lessons");
-assert(unpackedCatalog.lessons.length === 40721 && catalogFile.facets.instruments.includes("violin") && catalogFile.facets.styles.includes("rockabilly") && catalogFile.facets.labels.topics.tapping === "Tapping / two-hand", "catalog.json facets");
+assert(unpackedCatalog.lessons.length === 40933 && catalogFile.facets.instruments.includes("violin") && catalogFile.facets.styles.includes("rockabilly") && catalogFile.facets.labels.topics.tapping === "Tapping / two-hand", "catalog.json facets");
 function facetLabels(list, group) {
   const labels = catalogFile.facets.labels && catalogFile.facets.labels[group];
   return list.map((value) => Catalog.labelOf(value, labels));
@@ -663,7 +663,7 @@ assert(labelsAreSorted(facetLabels(catalogFile.facets.structures, "structures"))
 assert(catalogFile.facets.instruments[0] === "accordion", "built instruments no longer follow the curated source order");
 assert(JSON.stringify(catalogFile.facets.levels) === JSON.stringify(["beginner", "intermediate", "advanced"]), "built levels stay in difficulty order");
 const catalogChannels = new Set(unpackedCatalog.lessons.map((item) => item.channel_id));
-assert(catalogChannels.size === 726, "catalog channel count");
+assert(catalogChannels.size === 729, "catalog channel count");
 assert(fs.existsSync(path.join(built, "shards", Catalog.disciplineSlug("Rockabilly (added scope)") + ".json")), "rockabilly shard");
 for (const style of ["fusion", "metal", "country", "rnb-soul", "rock", "rockabilly", "film-game"]) {
   assert(catalogFile.facets.styles.includes(style), "catalog style " + style);

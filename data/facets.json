@@ -115,7 +115,8 @@
     "film-scoring",
     "conducting",
     "game-audio",
-    "Club Shred livestream"
+    "Club Shred livestream",
+    "Perfect fourths tuning"
   ],
   "structures": [
     "structured",
@@ -272,7 +273,8 @@
       "film-scoring": "Film scoring",
       "conducting": "Conducting",
       "game-audio": "Game audio",
-      "Club Shred livestream": "Club Shred livestream"
+      "Club Shred livestream": "Club Shred livestream",
+      "Perfect fourths tuning": "Perfect fourths tuning"
     },
     "structures": {
       "casual": "Casual",

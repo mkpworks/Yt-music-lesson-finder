@@ -28,7 +28,7 @@ for (const name of instrumentSamples) assert(facets.instruments.includes(name), 
 for (const name of traditionSamples) assert(facets.traditions.includes(name), "facets traditions include " + name);
 assert(facets.notes.instruments.general && facets.notes.instruments["production/DAW"].includes("Ableton"), "instrument notes");
 assert(facets.labels.instruments["production/DAW"] && facets.labels.instruments.general && facets.labels.traditions["latin-caribbean"], "facet labels");
-assert(lessons.length === 40933, "lesson count");
+assert(lessons.length === 41015, "lesson count");
 assert(new Set(lessons.map((item) => item.channel_id)).size === 729, "channel count");
 assert(facets.styles.includes("rockabilly"), "rockabilly style");
 assert(facets.labels.topics.tapping === "Tapping / two-hand", "tapping label");
@@ -37,9 +37,15 @@ assert(facets.instruments.includes("violin") && facets.instruments.includes("oud
 const loadedIndex = Catalog.buildIndex(lessons, facets);
 assert(loadedIndex.channels.length === 729, "channel index");
 assert(Catalog.groupLessons(lessons, "channel", "channel", { index: loadedIndex }).length === 729, "channel browse");
-assert(Catalog.pageCount(lessons.length) === 3412, "list pages stay at 12 lessons");
+assert(Catalog.pageCount(lessons.length) === 3418, "list pages stay at 12 lessons");
 assert(lessons.filter((item) => Catalog.matches(item, { style: "rockabilly" }, loadedIndex)).length > 0, "rockabilly filter");
 assert(lessons.filter((item) => Catalog.matches(item, { topic: "tapping" }, loadedIndex)).length > 0, "tapping filter");
+assert(facets.topics.includes("Club Shred livestream") && facets.labels.topics["Club Shred livestream"] === "Club Shred livestream", "club shred topic");
+const clubShred = lessons.filter((item) => Catalog.matches(item, { topic: "Club Shred livestream" }, loadedIndex));
+assert(clubShred.length === 82, "club shred livestreams");
+assert(clubShred.every((item) => item.channel_id === "UCLEk9DRMugY9E1edK0XxebQ" && item.duration_seconds >= 90 && item.duration_seconds <= 86400), "club shred channel and duration");
+assert(Catalog.sortLessons(clubShred, "time")[0].duration_seconds === Math.max(...clubShred.map((item) => item.duration_seconds)), "longest club shred sorts first");
+assert(Catalog.formatDuration(Math.max(...clubShred.map((item) => item.duration_seconds))).indexOf(":") > 0, "long duration displays with hours");
 assert(lessons.filter((item) => Catalog.matches(item, { discipline: "Two-hand tapping (added scope)" }, loadedIndex)).length > 0, "tapping discipline");
 const browseStarted = process.hrtime.bigint();
 for (let pass = 0; pass < 4; pass += 1) {
@@ -151,6 +157,12 @@ assert(validate(lessons, ["guitar"]).some((error) => error.includes("object")), 
 assert(Catalog.formatDuration(0) === "0:00:00");
 assert(Catalog.formatDuration(61) === "0:01:01");
 assert(Catalog.formatDuration(7474) === "2:04:34");
+assert(Catalog.formatDuration(7460) === "2:04:20", "two-hour running time");
+assert(Catalog.formatDuration(36000) === "10:00:00", "ten-hour running time");
+const longRunning = lesson({ id: "ddddddddddd", duration_seconds: 7460, title: "Long livestream" });
+const shortRunning = lesson({ id: "eeeeeeeeeee", duration_seconds: 600, title: "Short lesson" });
+assert(validate([longRunning], facets).length === 0, "a multi-hour lesson validates");
+assert(Catalog.sortLessons([shortRunning, longRunning], "time")[0].id === "ddddddddddd", "running time sort keeps the longest first");
 assert(Catalog.pageCount(0) === 1);
 assert(Catalog.pageCount(12) === 1);
 assert(Catalog.pageCount(13) === 2);
@@ -643,7 +655,8 @@ assert(versionFile.version === "1" && catalogFile.version === "1", "schema versi
 assert(versionFile.generated_at === catalogFile.generated_at && /^\d{4}-\d{2}-\d{2}T/.test(versionFile.generated_at), "generated_at");
 const unpackedCatalog = Catalog.unpackCatalog(catalogFile);
 assert(unpackedCatalog.lessons.length === lessons.length, "catalog.json lessons");
-assert(unpackedCatalog.lessons.length === 40933 && catalogFile.facets.instruments.includes("violin") && catalogFile.facets.styles.includes("rockabilly") && catalogFile.facets.labels.topics.tapping === "Tapping / two-hand", "catalog.json facets");
+assert(unpackedCatalog.lessons.length === 41015 && catalogFile.facets.instruments.includes("violin") && catalogFile.facets.styles.includes("rockabilly") && catalogFile.facets.labels.topics.tapping === "Tapping / two-hand", "catalog.json facets");
+assert(catalogFile.facets.topics.includes("Club Shred livestream"), "packed club shred topic");
 function facetLabels(list, group) {
   const labels = catalogFile.facets.labels && catalogFile.facets.labels[group];
   return list.map((value) => Catalog.labelOf(value, labels));

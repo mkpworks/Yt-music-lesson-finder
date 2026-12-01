@@ -114,7 +114,8 @@
     "counterpoint",
     "film-scoring",
     "conducting",
-    "game-audio"
+    "game-audio",
+    "Club Shred livestream"
   ],
   "structures": [
     "structured",
@@ -270,7 +271,8 @@
       "counterpoint": "Counterpoint",
       "film-scoring": "Film scoring",
       "conducting": "Conducting",
-      "game-audio": "Game audio"
+      "game-audio": "Game audio",
+      "Club Shred livestream": "Club Shred livestream"
     },
     "structures": {
       "casual": "Casual",

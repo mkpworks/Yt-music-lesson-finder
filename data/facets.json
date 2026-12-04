@@ -116,7 +116,9 @@
     "conducting",
     "game-audio",
     "Club Shred livestream",
-    "Perfect fourths tuning"
+    "Perfect fourths tuning",
+    "B-bender",
+    "Messiaen concepts"
   ],
   "structures": [
     "structured",
@@ -274,7 +276,9 @@
       "conducting": "Conducting",
       "game-audio": "Game audio",
       "Club Shred livestream": "Club Shred livestream",
-      "Perfect fourths tuning": "Perfect fourths tuning"
+      "Perfect fourths tuning": "Perfect fourths tuning",
+      "B-bender": "B-bender",
+      "Messiaen concepts": "Messiaen concepts"
     },
     "structures": {
       "casual": "Casual",
